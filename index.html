@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kimberly Schmidt · San Diego Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#111010;
+  --black2:#1A1918;
+  --dark:#242220;
+  --gold:#C9A84C;
+  --gold-light:#E0C278;
+  --gold-pale:#F5EDD3;
+  --cream:#FAF8F3;
+  --warm:#F0EDE6;
+  --stone:#7A756E;
+  --stone-light:#C0B8AE;
+  --white:#FFFFFF;
+  --red-accent:#C44B3A;
+  --font-serif:'Playfair Display',serif;
+  --font-sans:'Lato',sans-serif;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--black);font-family:var(--font-sans);font-weight:300;overflow-x:hidden}
+
+/* CURSOR */
+.cur{position:fixed;width:6px;height:6px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s}
+.cur-ring{position:fixed;width:28px;height:28px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .3s var(--ease);opacity:.4}
+@media (hover:none), (pointer:coarse){.cur,.cur-ring{display:none!important}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:28px 80px;display:flex;justify-content:space-between;align-items:center;transition:all .4s var(--ease)}
+nav.s{padding:16px 80px;background:rgba(17,16,16,.96);backdrop-filter:blur(20px)}
+.nl{font-family:var(--font-serif);font-size:20px;font-weight:400;color:var(--white);letter-spacing:.3px}
+.nl-sub{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.nlinks{display:flex;gap:44px;list-style:none}
+.nlinks a{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;transition:color .3s}
+.nlinks a:hover{color:var(--gold)}
+.nbtn{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--black);background:var(--gold);padding:12px 26px;text-decoration:none;transition:all .3s}
+.nbtn:hover{background:var(--gold-light)}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--black);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 80px}
+
+/* geometric grid lines */
+.hero-grid{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-grid::before{content:'';position:absolute;top:0;left:50%;bottom:0;width:1px;background:rgba(201,168,76,.06)}
+.hero-grid::after{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(201,168,76,.06)}
+.hero-vline{position:absolute;top:0;bottom:0;width:1px;background:rgba(201,168,76,.04)}
+
+/* radial gold glow */
+.hero-glow{position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.08) 0%,transparent 70%);top:-200px;right:-100px;pointer-events:none}
+
+/* BIG dollar sign watermark */
+.hero-wm{position:absolute;right:-40px;bottom:-60px;font-family:var(--font-serif);font-size:500px;font-weight:700;color:rgba(201,168,76,.025);line-height:1;pointer-events:none;animation:wmslow 20s ease-in-out infinite alternate}
+@keyframes wmslow{from{transform:translateY(0)}to{transform:translateY(-30px)}}
+
+.hero-eyebrow{display:flex;align-items:center;gap:16px;margin-bottom:36px;animation:sUp .9s .2s var(--ease) both}
+.hey-line{width:48px;height:1px;background:var(--gold)}
+.hey-txt{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+
+/* BIG stat hero headline */
+.hero-stat-hl{display:flex;align-items:baseline;gap:16px;margin-bottom:12px;animation:sUp .9s .35s var(--ease) both}
+.hero-dollar{font-family:var(--font-serif);font-size:clamp(80px,12vw,180px);font-weight:400;color:var(--white);line-height:.9}
+.hero-dollar-suffix{font-family:var(--font-serif);font-size:clamp(40px,6vw,90px);font-weight:400;font-style:italic;color:var(--gold);line-height:.9}
+
+.hero-tagline{font-family:var(--font-serif);font-size:clamp(18px,2.5vw,30px);font-weight:400;font-style:italic;color:rgba(255,255,255,.4);margin-bottom:40px;animation:sUp .9s .5s var(--ease) both}
+
+.hero-sub{font-size:15px;line-height:1.9;color:rgba(255,255,255,.4);max-width:480px;margin-bottom:52px;animation:sUp .9s .65s var(--ease) both}
+
+.hero-actions{display:flex;gap:16px;animation:sUp .9s .8s var(--ease) both}
+.btn-pri{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--black);background:var(--gold);padding:16px 36px;text-decoration:none;transition:all .3s}
+.btn-pri:hover{background:var(--gold-light);transform:translateY(-1px)}
+.btn-sec{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.15);padding:16px 36px;text-decoration:none;transition:all .3s}
+.btn-sec:hover{color:var(--white);border-color:rgba(255,255,255,.4)}
+
+/* award ribbon strip */
+.awards-strip{position:absolute;right:80px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;animation:sRight .9s .5s var(--ease) both}
+.award{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.15);padding:20px 24px;min-width:200px;transition:background .3s}
+.award:hover{background:rgba(201,168,76,.08)}
+.award-icon{font-size:22px;margin-bottom:8px;display:block}
+.award-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.3);display:block;margin-bottom:4px}
+.award-val{font-family:var(--font-serif);font-size:16px;font-weight:400;color:var(--gold-light)}
+
+@keyframes sUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sRight{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.on{opacity:1;transform:translateY(0)}
+.rv-l{opacity:0;transform:translateX(-32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv-l.on{opacity:1;transform:translateX(0)}
+.rv-r{opacity:0;transform:translateX(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv-r.on{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.22s}.d3{transition-delay:.36s}.d4{transition-delay:.5s}
+
+/* EYEBROW */
+.sey{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.sey-l{width:28px;height:1px;background:var(--gold);flex-shrink:0}
+.sey-t{font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold)}
+.sec-title{font-family:var(--font-serif);font-size:clamp(34px,4vw,58px);font-weight:400;line-height:1.08;color:var(--black);margin-bottom:22px}
+.sec-title em{font-style:italic;color:var(--gold)}
+.body-t{font-size:15px;line-height:1.95;color:var(--stone);font-weight:300}
+
+/* ABOUT */
+.about{padding:140px 80px;display:grid;grid-template-columns:1fr 1fr;gap:120px;align-items:center;background:var(--cream)}
+.about-img-wrap{position:relative}
+.about-img{aspect-ratio:3/4;background:linear-gradient(160deg,#2A2018 0%,#1A1410 100%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.about-img-initial{font-family:var(--font-serif);font-size:220px;font-weight:400;font-style:italic;color:rgba(201,168,76,.08);line-height:1}
+/* gold corner marks */
+.about-img::before{content:'';position:absolute;top:20px;left:20px;width:44px;height:44px;border-top:2px solid var(--gold);border-left:2px solid var(--gold)}
+.about-img::after{content:'';position:absolute;bottom:20px;right:20px;width:44px;height:44px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold)}
+/* floating badge */
+.about-badge{position:absolute;bottom:-30px;right:-30px;background:var(--gold);padding:28px 24px;text-align:center;min-width:140px}
+.ab-n{font-family:var(--font-serif);font-size:42px;font-weight:400;color:var(--black);line-height:1;margin-bottom:4px}
+.ab-l{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(17,16,16,.6)}
+.creds{margin-top:44px;border-top:1px solid var(--warm)}
+.cred{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--warm)}
+.cred-icon{width:36px;height:36px;background:var(--gold-pale);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.cred-txt{font-size:13px;color:var(--black);letter-spacing:.2px}
+
+/* STATS BAND */
+.stats{background:var(--black);padding:88px 80px;display:grid;grid-template-columns:repeat(4,1fr);position:relative;overflow:hidden}
+.stats::before{content:'$100M';position:absolute;top:-80px;left:-30px;font-family:var(--font-serif);font-size:300px;font-weight:700;color:rgba(201,168,76,.025);pointer-events:none;line-height:1;white-space:nowrap}
+.si{text-align:center;padding:0 40px;border-right:1px solid rgba(255,255,255,.06);position:relative;z-index:1}
+.si:last-child{border-right:none}
+.si-n{font-family:var(--font-serif);font-size:clamp(46px,5vw,74px);font-weight:400;color:var(--white);display:block;line-height:1;margin-bottom:10px}
+.si-n sup{font-size:.42em;color:var(--gold);vertical-align:super}
+.si-l{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.28)}
+
+/* LISTINGS GRID */
+.listings{padding:140px 80px;background:var(--warm)}
+.listings-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px}
+.view-all{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:10px;transition:gap .3s}
+.view-all:hover{gap:16px}
+.view-all::after{content:'→';font-size:13px}
+/* asymmetric grid: big + 2 stacked */
+.listings-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:auto auto;gap:16px}
+.lc{background:var(--white);overflow:hidden;cursor:pointer;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.lc:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(17,16,16,.1)}
+.lc.feat{grid-row:span 2}
+.lc-img{overflow:hidden;position:relative}
+.lc.feat .lc-img{height:420px}
+.lc:not(.feat) .lc-img{height:200px}
+.lc-img-in{width:100%;height:100%;transition:transform .7s var(--ease)}
+.lc:hover .lc-img-in{transform:scale(1.04)}
+.lg1{background:linear-gradient(160deg,#2A2018 0%,#1A100C 100%)}
+.lg2{background:linear-gradient(160deg,#182028 0%,#0C1418 100%)}
+.lg3{background:linear-gradient(160deg,#202818 0%,#101810 100%)}
+.lc-badge{position:absolute;top:16px;left:16px;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:7px 14px}
+.b-act{background:var(--gold);color:var(--black)}
+.b-pnd{background:var(--black);color:var(--white)}
+.b-sld{background:rgba(255,255,255,.9);color:var(--black)}
+.lc-body{padding:22px 26px 28px}
+.lc-price{font-family:var(--font-serif);font-size:clamp(22px,2.5vw,34px);font-weight:400;color:var(--black);margin-bottom:4px}
+.lc-addr{font-size:13px;color:var(--stone);margin-bottom:18px;font-weight:300}
+.lc-meta{display:flex;gap:24px;border-top:1px solid var(--warm);padding-top:14px}
+.lm{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--stone)}
+.lm strong{display:block;font-family:var(--font-serif);font-size:18px;font-weight:400;color:var(--black);margin-bottom:2px}
+
+/* TESTIMONIALS */
+.testi{padding:140px 80px;background:var(--black);position:relative;overflow:hidden}
+.testi::before{content:'\201C';position:absolute;top:-80px;left:-10px;font-family:var(--font-serif);font-size:600px;font-weight:700;color:rgba(201,168,76,.02);line-height:1;pointer-events:none}
+.testi-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-top:72px}
+.tc{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);padding:44px 38px;transition:background .4s}
+.tc:hover{background:rgba(201,168,76,.06)}
+.tc-stars{color:var(--gold);font-size:12px;letter-spacing:3px;margin-bottom:24px}
+.tc-q{font-family:var(--font-serif);font-size:18px;font-style:italic;font-weight:400;color:rgba(255,255,255,.7);line-height:1.75;margin-bottom:30px}
+.tc-name{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-light)}
+.tc-loc{font-size:12px;color:rgba(255,255,255,.28);margin-top:4px}
+
+/* CONTACT */
+.contact{padding:140px 80px;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;background:var(--cream)}
+.contact-form{background:var(--black);padding:56px 50px}
+.form-title{font-family:var(--font-serif);font-size:30px;font-weight:400;color:var(--white);margin-bottom:8px}
+.form-sub{font-size:13px;color:rgba(255,255,255,.3);margin-bottom:40px}
+.fg{margin-bottom:20px}
+.flabel{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.3);display:block;margin-bottom:8px}
+.finput{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.1);padding:12px 0;font-family:var(--font-sans);font-size:15px;font-weight:300;color:var(--white);outline:none;transition:border-color .3s}
+.finput:focus{border-bottom-color:var(--gold)}
+.finput::placeholder{color:rgba(255,255,255,.2)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ftextarea{min-height:90px;resize:none}
+.fsub{width:100%;background:var(--gold);color:var(--black);border:none;padding:18px;font-family:var(--font-sans);font-size:10px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:background .3s;margin-top:6px;font-weight:700}
+.fsub:hover{background:var(--gold-light)}
+.ci{margin-top:40px}
+.ci-item{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.ci-icon{width:46px;height:46px;background:var(--gold-pale);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;transition:background .3s}
+.ci-item:hover .ci-icon{background:var(--gold)}
+.ci-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--stone)}
+.ci-val{font-size:14px;color:var(--black)}
+
+/* FOOTER */
+footer{background:var(--black);padding:44px 80px;display:flex;justify-content:space-between;align-items:center}
+.fl{font-family:var(--font-serif);font-size:18px;font-weight:400;color:var(--white)}
+.fl-sub{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.flinks{display:flex;gap:28px}
+.flinks a{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.25);text-decoration:none;transition:color .3s}
+.flinks a:hover{color:var(--gold)}
+.fcopy{font-size:11px;color:rgba(255,255,255,.2);letter-spacing:.5px}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<nav id="nav">
+  <div>
+    <div class="nl">Kimberly Schmidt</div>
+    <div class="nl-sub">San Diego · Compass</div>
+  </div>
+  <ul class="nlinks">
+    <li><a href="#">Buy</a></li>
+    <li><a href="#">Sell</a></li>
+    <li><a href="#">Results</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <a href="#contact" class="nbtn">Work With Kimberly</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-vline" style="left:25%"></div>
+    <div class="hero-vline" style="left:75%"></div>
+  </div>
+  <div class="hero-glow"></div>
+  <div class="hero-wm">$</div>
+
+  <div style="position:relative;z-index:2;max-width:65%">
+    <div class="hero-eyebrow"><div class="hey-line"></div><span class="hey-txt">San Diego · Top 1.5% Nationally · Compass</span></div>
+    <div class="hero-stat-hl">
+      <span class="hero-dollar">$100M</span>
+      <span class="hero-dollar-suffix">+<br><span style="font-size:.55em;color:rgba(255,255,255,.3)">in closed transactions</span></span>
+    </div>
+    <p class="hero-tagline">"Responsive, dedicated, and always professional."</p>
+    <p class="hero-sub">San Diego's most client-centric agent. 18+ years of experience, hundreds of closings, and a team that treats every transaction like it's the only one that matters.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-pri">Get a Free Home Valuation</a>
+      <a href="#listings" class="btn-sec">View Current Listings</a>
+    </div>
+  </div>
+
+  <div class="awards-strip">
+    <div class="award"><span class="award-icon">🏆</span><span class="award-label">Recognition</span><span class="award-val">Top 1.5% Nationally</span></div>
+    <div class="award"><span class="award-icon">🏅</span><span class="award-label">Compass Award</span><span class="award-val">Int'l President's Elite</span></div>
+    <div class="award"><span class="award-icon">⭐</span><span class="award-label">Reviews</span><span class="award-val">163+ Five-Star Reviews</span></div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="about-img-wrap rv rv-l">
+    <div class="about-img"><span class="about-img-initial">K</span></div>
+    <div class="about-badge"><div class="ab-n">18<span style="font-size:.5em">yr</span></div><div class="ab-l">Experience</div></div>
+  </div>
+  <div class="rv d2">
+    <div class="sey"><div class="sey-l"></div><span class="sey-t">About Kimberly</span></div>
+    <h2 class="sec-title">San Diego's most <em>client-centric</em> agent.</h2>
+    <p class="body-t">Since 2006, Kimberly Schmidt has built one of San Diego's most trusted real estate practices — not by chasing volume, but by obsessing over every client's outcome. With hundreds of closings and $100M+ in transactions, she knows what it takes.</p>
+    <p class="body-t" style="margin-top:16px">Formerly with Coldwell Banker (International President's Elite, multiple years), Kimberly now operates through Compass — San Diego's #1 brokerage — giving her clients access to the most sophisticated marketing and data tools in the industry.</p>
+    <div class="creds">
+      <div class="cred"><div class="cred-icon">🏆</div><div class="cred-txt">Top 1.5% of Small Teams — Nationally</div></div>
+      <div class="cred"><div class="cred-icon">📋</div><div class="cred-txt">163+ Verified 5-Star Client Reviews</div></div>
+      <div class="cred"><div class="cred-icon">💎</div><div class="cred-txt">Coldwell Banker Int'l President's Elite (Multiple Years)</div></div>
+      <div class="cred"><div class="cred-icon">🧭</div><div class="cred-txt">Compass — San Diego's #1 Brokerage</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="si rv"><span class="si-n">$100M<sup>+</sup></span><span class="si-l">Closed Transactions</span></div>
+  <div class="si rv d1"><span class="si-n">500<sup>+</sup></span><span class="si-l">Homes Sold</span></div>
+  <div class="si rv d2"><span class="si-n">18<sup>yr</sup></span><span class="si-l">San Diego Experience</span></div>
+  <div class="si rv d3"><span class="si-n">163<sup>+</sup></span><span class="si-l">5-Star Reviews</span></div>
+</section>
+
+<section class="listings" id="listings">
+  <div class="listings-header rv">
+    <div>
+      <div class="sey"><div class="sey-l"></div><span class="sey-t">Featured Listings</span></div>
+      <h2 class="sec-title" style="margin-bottom:0">Exceptional properties,<br><em>exceptional results.</em></h2>
+    </div>
+    <a href="#" class="view-all">All Listings</a>
+  </div>
+  <div class="listings-grid rv d2">
+    <div class="lc feat">
+      <div class="lc-img"><div class="lc-img-in lg1"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:72px;opacity:.3">🏡</div></div><span class="lc-badge b-act">Active</span></div>
+      <div class="lc-body">
+        <div class="lc-price">$1,850,000</div>
+        <div class="lc-addr">3262 Front Street · San Diego, CA 92103</div>
+        <div class="lc-meta">
+          <div class="lm"><strong>4</strong>Beds</div>
+          <div class="lm"><strong>4</strong>Baths</div>
+          <div class="lm"><strong>4,188</strong>Sq Ft</div>
+        </div>
+      </div>
+    </div>
+    <div class="lc">
+      <div class="lc-img"><div class="lc-img-in lg2"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:44px;opacity:.3">🌆</div></div><span class="lc-badge b-sld">Sold</span></div>
+      <div class="lc-body">
+        <div class="lc-price">$975,000</div>
+        <div class="lc-addr">1414 University Ave · San Diego, CA</div>
+        <div class="lc-meta">
+          <div class="lm"><strong>2</strong>Beds</div>
+          <div class="lm"><strong>2</strong>Baths</div>
+          <div class="lm"><strong>1,420</strong>Sq Ft</div>
+        </div>
+      </div>
+    </div>
+    <div class="lc">
+      <div class="lc-img"><div class="lc-img-in lg3"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:44px;opacity:.3">🌳</div></div><span class="lc-badge b-pnd">Pending</span></div>
+      <div class="lc-body">
+        <div class="lc-price">$1,295,000</div>
+        <div class="lc-addr">5500 Adobe Falls Rd · San Diego, CA</div>
+        <div class="lc-meta">
+          <div class="lm"><strong>3</strong>Beds</div>
+          <div class="lm"><strong>2.5</strong>Baths</div>
+          <div class="lm"><strong>2,100</strong>Sq Ft</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testi">
+  <div class="rv"><div class="sey"><div class="sey-l"></div><span class="sey-t">Client Reviews</span></div></div>
+  <h2 class="sec-title rv d1" style="color:var(--white)">What clients say about<br><em>working with Kimberly.</em></h2>
+  <div class="testi-grid">
+    <div class="tc rv d2">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-q">"Kimberly exceeded all of our expectations. She found us our dream home soon after we switched from our prior agent who showed us 50 homes we weren't interested in."</p>
+      <div class="tc-name">Nate & Kerry S.</div>
+      <div class="tc-loc">San Diego · Buyers</div>
+    </div>
+    <div class="tc rv d3">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-q">"Our house was only on the market for 4 days before we were in escrow, and it sold for more than we were expecting. Kimberly is candid, professional, and tough."</p>
+      <div class="tc-name">Alexis S.</div>
+      <div class="tc-loc">San Diego · Seller</div>
+    </div>
+    <div class="tc rv d4">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-q">"She delivered 100% against our expectations, which were quite high. The contingent offer strategy she used was ingenious. I cannot recommend her enough."</p>
+      <div class="tc-name">Stefano & Nina B.</div>
+      <div class="tc-loc">San Diego · Buyers & Sellers</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="rv-l">
+    <div class="sey"><div class="sey-l"></div><span class="sey-t">Contact</span></div>
+    <h2 class="sec-title">Let's talk about<br>your <em>next move.</em></h2>
+    <p class="body-t">Whether you're selling a home you've owned for decades, buying your first property, or navigating a complex situation — Kimberly and her team are here for every step.</p>
+    <div class="ci">
+      <div class="ci-item"><div class="ci-icon">📞</div><div><div class="ci-label">Direct Line</div><div class="ci-val">(619) 249-7016</div></div></div>
+      <div class="ci-item"><div class="ci-icon">✉️</div><div><div class="ci-label">Email</div><div class="ci-val">kimberly@greathomesinsandiego.com</div></div></div>
+      <div class="ci-item"><div class="ci-icon">📍</div><div><div class="ci-label">Office</div><div class="ci-val">8889 Rio San Diego Dr, Suite 200 · San Diego, CA 92108</div></div></div>
+    </div>
+  </div>
+  <div class="contact-form rv-r d2">
+    <div class="form-title">Get a Free Home Valuation</div>
+    <div class="form-sub">Find out what your San Diego home is worth today.</div>
+    <div class="frow">
+      <div class="fg"><label class="flabel">First Name</label><input class="finput" placeholder="First name" type="text"></div>
+      <div class="fg"><label class="flabel">Last Name</label><input class="finput" placeholder="Last name" type="text"></div>
+    </div>
+    <div class="fg"><label class="flabel">Email Address</label><input class="finput" placeholder="your@email.com" type="email"></div>
+    <div class="fg"><label class="flabel">Phone Number</label><input class="finput" placeholder="(619) 000-0000" type="tel"></div>
+    <div class="fg"><label class="flabel">Property Address</label><input class="finput" placeholder="Your San Diego address" type="text"></div>
+    <div class="fg"><label class="flabel">Message</label><textarea class="finput ftextarea" placeholder="Anything else Kimberly should know?"></textarea></div>
+    <button class="fsub">Request My Valuation</button>
+  </div>
+</section>
+
+<footer>
+  <div><div class="fl">Kimberly Schmidt</div><div class="fl-sub">& Associates · Compass</div></div>
+  <div class="flinks">
+    <a href="#">Privacy Policy</a>
+    <a href="#">DRE #01368459</a>
+    <a href="#">Compass San Diego</a>
+  </div>
+  <div class="fcopy">© 2025 Kimberly Schmidt & Associates. All rights reserved.</div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function raf(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(raf)})();
+document.querySelectorAll('a,button,.lc,.award').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2.5)';ring.style.width='56px';ring.style.height='56px';ring.style.opacity='.15'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';ring.style.width='28px';ring.style.height='28px';ring.style.opacity='.4'});
+});
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('s',scrollY>80));
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.1});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
